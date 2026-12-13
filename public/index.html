@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f1">
+  <title>Job Search Chat</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Job Search Chat home">
+        <span class="brand-mark" aria-hidden="true">J</span>
+        <span>job<span class="brand-light">search</span></span>
+      </a>
+      <span class="preview-badge"><span></span> Prototype preview</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">YOUR NEXT MOVE, MADE EASIER</p>
+      <h1>Tell us what<br>you’re looking for.</h1>
+      <p class="intro-copy">Describe a role, add the skills and experience you bring, and we’ll find remote openings worth a closer look.</p>
+    </section>
+
+    <section class="search-panel" aria-labelledby="search-title">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">JOB SEARCH</p>
+          <h2 id="search-title">What would you like to find?</h2>
+        </div>
+        <span class="source-pill"><span class="source-dot"></span> Remotive listings</span>
+      </div>
+
+      <form id="search-form">
+        <label class="field-label" for="query">Role or job description</label>
+        <textarea id="query" name="query" rows="2" maxlength="300" placeholder="Try “ETL developer with SQL and Python”" required></textarea>
+        <div class="field-grid">
+          <div>
+            <label class="field-label" for="skills">Skills <span>optional</span></label>
+            <input id="skills" name="skills" maxlength="300" placeholder="SQL, Python, Informatica">
+          </div>
+          <div>
+            <label class="field-label" for="location">Location <span>optional</span></label>
+            <input id="location" name="location" maxlength="100" placeholder="Country or region">
+          </div>
+          <div>
+            <label class="field-label" for="experience">Years of experience <span>optional</span></label>
+            <input id="experience" name="experience" inputmode="numeric" maxlength="2" placeholder="e.g. 3">
+          </div>
+        </div>
+        <div class="form-footer">
+          <p>Remote roles only · Search understanding is keyword based in this preview.</p>
+          <button id="submit-button" type="submit">Find matching jobs <span aria-hidden="true">↗</span></button>
+        </div>
+      </form>
+    </section>
+
+    <section id="response" class="response" aria-live="polite" hidden>
+      <div id="response-heading" class="response-heading"></div>
+      <p id="response-note" class="response-note"></p>
+      <div id="results" class="results"></div>
+    </section>
+
+    <footer>
+      <p>Listings are provided by <a href="https://remotive.com" target="_blank" rel="noopener noreferrer">Remotive</a>. Each result links to its original posting. Listings may be delayed by up to 24 hours.</p>
+      <p class="footer-note">This is a prototype. Always confirm role details and availability with the employer.</p>
+    </footer>
+  </main>
+</body>
+</html>
