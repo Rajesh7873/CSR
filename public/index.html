@@ -3,70 +3,117 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f5f1">
-  <title>Job Search Chat</title>
+  <meta name="theme-color" content="#f4f7f3">
+  <meta name="description" content="Search remote job openings by role, skills, location, and experience.">
+  <title>Job Search — Find your next role</title>
   <link rel="stylesheet" href="/styles.css">
   <script src="/app.js" defer></script>
 </head>
-<body>
-  <main class="shell">
+<body id="top">
+  <div class="page-shell">
     <header class="topbar">
-      <a class="brand" href="/" aria-label="Job Search Chat home">
-        <span class="brand-mark" aria-hidden="true">J</span>
-        <span>job<span class="brand-light">search</span></span>
+      <a class="brand" href="/" aria-label="Job Search home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M6.5 17.5 17.5 6.5M8 6.5h9.5V16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-name">Job Search</span>
       </a>
-      <span class="preview-badge"><span></span> Prototype preview</span>
+      <div class="topbar-right">
+        <span class="topbar-note"><span class="status-dot"></span> Remote roles</span>
+        <span class="preview-label">PREVIEW</span>
+      </div>
     </header>
 
-    <section class="intro">
-      <p class="eyebrow">YOUR NEXT MOVE, MADE EASIER</p>
-      <h1>Tell us what<br>you’re looking for.</h1>
-      <p class="intro-copy">Describe a role, add the skills and experience you bring, and we’ll find remote openings worth a closer look.</p>
-    </section>
-
-    <section class="search-panel" aria-labelledby="search-title">
-      <div class="panel-heading">
-        <div>
-          <p class="eyebrow">JOB SEARCH</p>
-          <h2 id="search-title">What would you like to find?</h2>
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="hero-kicker"><span class="sparkle" aria-hidden="true">✳</span> A clearer way to find your next role</p>
+          <h1 id="hero-title">Your skills deserve<br><em>the right opportunity.</em></h1>
+          <p class="hero-description">Tell us what you’re looking for. We’ll sort through remote openings and bring the closest matches into one place.</p>
+          <a class="hero-link" href="#job-search">Start your search <span aria-hidden="true">↓</span></a>
         </div>
-        <span class="source-pill"><span class="source-dot"></span> Remotive listings</span>
-      </div>
-
-      <form id="search-form">
-        <label class="field-label" for="query">Role or job description</label>
-        <textarea id="query" name="query" rows="2" maxlength="300" placeholder="Try “ETL developer with SQL and Python”" required></textarea>
-        <div class="field-grid">
-          <div>
-            <label class="field-label" for="skills">Skills <span>optional</span></label>
-            <input id="skills" name="skills" maxlength="300" placeholder="SQL, Python, Informatica">
-          </div>
-          <div>
-            <label class="field-label" for="location">Location <span>optional</span></label>
-            <input id="location" name="location" maxlength="100" placeholder="Country or region">
-          </div>
-          <div>
-            <label class="field-label" for="experience">Years of experience <span>optional</span></label>
-            <input id="experience" name="experience" inputmode="numeric" maxlength="2" placeholder="e.g. 3">
-          </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="art-center"><span class="art-star">✳</span></div>
+          <div class="art-tag art-tag-role"><span class="tag-icon">⌕</span><span>Role</span></div>
+          <div class="art-tag art-tag-skills"><span class="tag-icon">✦</span><span>Skills</span></div>
+          <div class="art-tag art-tag-fit"><span class="tag-icon">↗</span><span>Better fit</span></div>
+          <span class="art-dot art-dot-a"></span><span class="art-dot art-dot-b"></span><span class="art-dot art-dot-c"></span>
         </div>
-        <div class="form-footer">
-          <p>Remote roles only · Search understanding is keyword based in this preview.</p>
-          <button id="submit-button" type="submit">Find matching jobs <span aria-hidden="true">↗</span></button>
+        <div class="hero-bottom"><span>01</span><span class="hero-rule"></span><span>SEARCH WITH YOUR STRENGTHS</span></div>
+      </section>
+
+      <section id="job-search" class="search-section" aria-labelledby="search-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">LET’S GET SPECIFIC</p>
+            <h2 id="search-title">What kind of role are you after?</h2>
+            <p class="section-subtitle">Start with a job title. Add skills or preferences to narrow the results.</p>
+          </div>
+          <div class="source-mark"><span class="source-mark-dot"></span><span>Listings from <strong>Remotive</strong></span></div>
         </div>
-      </form>
-    </section>
 
-    <section id="response" class="response" aria-live="polite" hidden>
-      <div id="response-heading" class="response-heading"></div>
-      <p id="response-note" class="response-note"></p>
-      <div id="results" class="results"></div>
-    </section>
+        <form id="search-form" class="search-card">
+          <div class="prompt-label-row">
+            <label class="field-label" for="query">Role or search phrase</label>
+            <span class="field-hint">Required</span>
+          </div>
+          <div class="prompt-wrap">
+            <span class="prompt-icon" aria-hidden="true">⌕</span>
+            <textarea id="query" name="query" rows="2" maxlength="300" placeholder="e.g. ETL developer with SQL and Python" required></textarea>
+          </div>
+          <div class="suggestions" aria-label="Try a suggested search">
+            <span class="suggestion-label">Try:</span>
+            <button type="button" class="suggestion-chip" data-query="ETL developer" data-skills="SQL, Python">ETL developer</button>
+            <button type="button" class="suggestion-chip" data-query="Data engineer" data-skills="SQL, Python">Data engineer</button>
+            <button type="button" class="suggestion-chip" data-query="Business analyst" data-skills="SQL, Tableau">Business analyst</button>
+          </div>
 
-    <footer>
-      <p>Listings are provided by <a href="https://remotive.com" target="_blank" rel="noopener noreferrer">Remotive</a>. Each result links to its original posting. Listings may be delayed by up to 24 hours.</p>
-      <p class="footer-note">This is a prototype. Always confirm role details and availability with the employer.</p>
+          <div class="filters-heading"><span class="filters-number">02</span><span>Fine-tune your search <span class="optional-label">Optional</span></span></div>
+          <div class="field-grid">
+            <div class="field-group">
+              <label class="field-label" for="skills">Skills</label>
+              <input id="skills" name="skills" maxlength="300" placeholder="SQL, Python, Informatica">
+              <span class="field-help">Separate multiple skills with commas</span>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="location">Location</label>
+              <input id="location" name="location" maxlength="100" placeholder="Country or region">
+              <span class="field-help">Some remote roles have country limits</span>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="experience">Experience</label>
+              <div class="experience-input"><input id="experience" name="experience" inputmode="numeric" maxlength="2" pattern="[0-9]{0,2}" placeholder="e.g. 3"><span>years</span></div>
+              <span class="field-help">We’ll highlight details when listed</span>
+            </div>
+          </div>
+          <div class="search-actions">
+            <p><span class="info-icon" aria-hidden="true">i</span> Keyword matching preview · No account needed</p>
+            <button id="submit-button" type="submit">Find matching jobs <span aria-hidden="true">↗</span></button>
+          </div>
+        </form>
+        <p class="privacy-note">Your search stays here; only the cached job listings are searched.</p>
+      </section>
+
+      <section id="response" class="results-section" aria-live="polite" hidden>
+        <div class="results-heading">
+          <div>
+            <p class="section-kicker">YOUR SEARCH RESULTS</p>
+            <h2 id="response-heading"></h2>
+          </div>
+          <span class="results-count" id="results-count"></span>
+        </div>
+        <p id="response-note" class="response-note"></p>
+        <div id="results" class="results-grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand"><span class="brand-icon small" aria-hidden="true">↗</span><span>Job Search</span></div>
+      <p>Job listings are provided by <a href="https://remotive.com" target="_blank" rel="noopener noreferrer">Remotive</a>. Listings may be delayed by up to 24 hours. Always confirm details with the employer.</p>
+      <a class="back-to-top" href="#top">Back to top ↑</a>
     </footer>
-  </main>
+  </div>
 </body>
 </html>

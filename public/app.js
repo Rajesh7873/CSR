@@ -5,6 +5,7 @@ const submitButton = document.querySelector("#submit-button");
 const responsePanel = document.querySelector("#response");
 const responseHeading = document.querySelector("#response-heading");
 const responseNote = document.querySelector("#response-note");
+const resultsCount = document.querySelector("#results-count");
 const resultsContainer = document.querySelector("#results");
 
 function makeElement(tag, className, text) {
@@ -27,10 +28,7 @@ function buildCard(job) {
   const titleWrap = makeElement("div", "job-title-wrap");
   titleWrap.append(makeElement("p", "job-company", job.company));
   titleWrap.append(makeElement("h3", "job-title", job.title));
-  top.append(titleWrap);
-
-  const badge = makeElement("span", "job-source", "Remotive");
-  top.append(badge);
+  top.append(titleWrap, makeElement("span", "job-source", "Remotive listing"));
   card.append(top);
 
   const meta = makeElement("div", "job-meta");
@@ -42,22 +40,25 @@ function buildCard(job) {
 
   if (job.salary) card.append(makeElement("p", "job-salary", job.salary));
   if (job.description) card.append(makeElement("p", "job-description", job.description));
-
-  const detail = makeElement("p", "experience-note", job.experienceNote);
-  card.append(detail);
-
+  if (job.experienceNote) card.append(makeElement("p", "experience-note", job.experienceNote));
   if (job.matchedTerms && job.matchedTerms.length) {
-    card.append(makeElement("p", "match-note", `Matches: ${job.matchedTerms.join(", ")}`));
+    card.append(makeElement("p", "match-note", `Matched keywords: ${job.matchedTerms.join(", ")}`));
   }
 
   const actions = makeElement("div", "job-actions");
-  const source = makeElement("span", "source-label", "Source: Remotive");
-  actions.append(source);
+  actions.append(makeElement("span", "source-label", "Source: Remotive"));
   const link = makeElement("a", "view-link", "View original listing ↗");
-  link.href = job.url;
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
-  actions.append(link);
+  try {
+    const listingUrl = new URL(job.url);
+    if (listingUrl.protocol === "https:") {
+      link.href = listingUrl.href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      actions.append(link);
+    }
+  } catch {
+    // Skip a source link if the listing URL is malformed.
+  }
   card.append(actions);
   return card;
 }
@@ -71,9 +72,19 @@ function setLoading(isLoading) {
 
 function showError(message) {
   responsePanel.hidden = false;
-  responseHeading.textContent = "I couldn’t load listings just now.";
+  responseHeading.textContent = "Listings aren’t available right now.";
+  resultsCount.textContent = "";
   responseNote.textContent = message;
   resultsContainer.replaceChildren();
+}
+
+for (const chip of document.querySelectorAll(".suggestion-chip")) {
+  chip.addEventListener("click", () => {
+    document.querySelector("#query").value = chip.dataset.query || "";
+    document.querySelector("#skills").value = chip.dataset.skills || "";
+    document.querySelector("#job-search").scrollIntoView({ behavior: "smooth", block: "start" });
+    document.querySelector("#query").focus({ preventScroll: true });
+  });
 }
 
 form.addEventListener("submit", async (event) => {
@@ -87,8 +98,9 @@ form.addEventListener("submit", async (event) => {
   });
 
   responsePanel.hidden = false;
-  responseHeading.textContent = "Looking through remote listings…";
-  responseNote.textContent = "Matching your request against current source data.";
+  responseHeading.textContent = "Finding relevant openings…";
+  resultsCount.textContent = "";
+  responseNote.textContent = "Comparing your search with the available remote listings.";
   resultsContainer.replaceChildren();
   setLoading(true);
 
@@ -99,18 +111,18 @@ form.addEventListener("submit", async (event) => {
 
     const requestText = String(data.get("query") || "").trim();
     responseHeading.textContent = payload.totalMatches
-      ? `I found ${payload.totalMatches} ${payload.totalMatches === 1 ? "listing" : "listings"} for “${requestText}”.`
-      : `I didn’t find a close match for “${requestText}”.`;
-
+      ? `Good starting points for “${requestText}”`
+      : `No close matches for “${requestText}” yet`;
+    resultsCount.textContent = `${payload.totalMatches} ${payload.totalMatches === 1 ? "match" : "matches"}`;
     responseNote.textContent = payload.stale
-      ? "Showing the last cached listings because the source could not be refreshed."
-      : `Sorted by keyword relevance. Source cache refreshed ${formatDate(payload.fetchedAt)}. Experience details can be incomplete in source listings.`;
+      ? "The source could not refresh, so these are the last cached listings."
+      : `Sorted by keyword relevance · Source checked ${formatDate(payload.fetchedAt)} · Check each listing for full requirements.`;
 
     for (const job of payload.jobs) resultsContainer.append(buildCard(job));
     if (!payload.jobs.length) {
       const empty = makeElement("div", "empty-state");
-      empty.append(makeElement("strong", "", "Try broadening the search."));
-      empty.append(makeElement("p", "", "Use a role or one or two key skills. Some remote jobs restrict eligible countries."));
+      empty.append(makeElement("strong", "", "Try a broader search."));
+      empty.append(makeElement("p", "", "Use a role title or one or two key skills. Remote roles may also have country restrictions."));
       resultsContainer.append(empty);
     }
   } catch (error) {
