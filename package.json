@@ -1,0 +1,12 @@
+{
+  "name": "job-search-chat",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A conversational job search prototype using an attributed public jobs API",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
